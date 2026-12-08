@@ -7,9 +7,10 @@ IFACE=$(ip -o -4 addr show | awk -v ip="$IP" '$4 ~ "^"ip"/" {print $2}')
 curl -sfL https://get.k3s.io | sh -s - server \
   --node-ip "$IP" \
   --flannel-iface "$IFACE" \
-  --write-kubeconfig-mode 644
+  --write-kubeconfig-mode 644 || echo "K3s lent a demarrer, on attend..."
 
 # 2. Manifests : K3s applique automatiquement ce dossier
+until kubectl get nodes >/dev/null 2>&1; do sleep 3; done
 mkdir -p /var/lib/rancher/k3s/server/manifests
 cp /vagrant/confs/*.yaml /var/lib/rancher/k3s/server/manifests/
 

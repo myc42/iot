@@ -8,4 +8,7 @@ until [ -f /vagrant/confs/token ]; do sleep 2; done
 curl -sfL https://get.k3s.io | K3S_URL=https://192.168.56.110:6443 \
   K3S_TOKEN="$(cat /vagrant/confs/token)" sh -s - agent \
   --node-ip "$IP" \
-  --flannel-iface "$IFACE"
+  --flannel-iface "$IFACE" || echo "Agent lent a demarrer, on attend..."
+
+until systemctl is-active --quiet k3s-agent; do sleep 3; done
+echo "Worker pret."
