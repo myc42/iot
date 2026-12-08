@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/\<ton-user-github\>/jmafueni-iot.git
+    repoURL: https://github.com/jmafueni/jmafueni-iot.git
     targetRevision: HEAD
     path: manifests
   destination:
