@@ -1,25 +1,28 @@
+TOKEN = "iot-jmafueni-k3s-token"
+
 Vagrant.configure("2") do |config|
   config.vm.box = "bento/ubuntu-24.04"
-  config.vm.boot_timeout = 600
+  config.vm.boot_timeout = 900
 
   config.vm.provider "virtualbox" do |v|
     v.memory = 1024
     v.cpus = 1
   end
+  config.vm.provider "libvirt" do |lv, override|
+    lv.memory = 1024
+    lv.cpus = 1
+    override.vm.synced_folder ".", "/vagrant", type: "rsync"
+  end
 
-  # Server (controller)
   config.vm.define "jmafueniS" do |s|
     s.vm.hostname = "jmafueniS"
     s.vm.network "private_network", ip: "192.168.56.110"
-    s.vm.provider("virtualbox") { |v| v.name = "jmafueniS" }
-    s.vm.provision "shell", path: "scripts/server.sh"
+    s.vm.provision "shell", path: "scripts/server.sh", env: { "K3S_TOKEN" => TOKEN }
   end
 
-  # Worker (agent)
   config.vm.define "jmafueniSW" do |w|
     w.vm.hostname = "jmafueniSW"
     w.vm.network "private_network", ip: "192.168.56.111"
-    w.vm.provider("virtualbox") { |v| v.name = "jmafueniSW" }
-    w.vm.provision "shell", path: "scripts/worker.sh"
+    w.vm.provision "shell", path: "scripts/worker.sh", env: { "K3S_TOKEN" => TOKEN }
   end
 end
