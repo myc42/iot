@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+IP=192.168.56.111
+IFACE=$(ip -o -4 addr show | awk -v ip="$IP" '$4 ~ "^"ip"/" {print $2}')
+
+until [ -f /vagrant/confs/token ]; do sleep 2; done
+
+curl -sfL https://get.k3s.io | K3S_URL=https://192.168.56.110:6443 \
+  K3S_TOKEN="$(cat /vagrant/confs/token)" sh -s - agent \
+  --node-ip "$IP" \
+  --flannel-iface "$IFACE"
