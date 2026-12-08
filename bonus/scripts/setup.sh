@@ -29,5 +29,6 @@ echo
 echo "GitLab pret. Mot de passe root : $(kubectl -n gitlab get secret gitlab-root -o jsonpath='{.data.password}' | base64 -d)"
 echo "Argo CD admin : $(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d)"
 echo
-echo "Etape suivante : creer le projet public 'jmafueni-iot' dans GitLab, y pousser manifests/, puis :"
+kubectl apply -f "$DIR/../confs/repo-secret.yaml"
+echo "Etape suivante : creer le projet 'jmafueni-iot' (sous root) dans GitLab, y pousser manifests/, puis :"
 echo "  kubectl apply -f $DIR/../confs/application.yaml"
